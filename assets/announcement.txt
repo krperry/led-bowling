@@ -1,5 +1,4 @@
-Welcome to LED Bowling! Ten glowing pins are waiting at the end of the lane,
-for blind and sighted players alike. Line up your ball, set your power, and
-listen as it rolls toward the pins.
+Welcome to LED Bowling! Ten glowing pins are waiting at the end of the lane.
+Line up your ball, set your power, and listen as it rolls toward the pins.
 
 Pick up that spare, or go for a strike!

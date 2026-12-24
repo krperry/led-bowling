@@ -1,8 +1,7 @@
 # LED Bowling 1.0: hear the pins, hit the pins
 
 LED Bowling is a new ten-pin bowling game in the style of the little LED
-handhelds of the late 1970s. It is a free Windows game for blind and sighted
-players alike.
+handhelds of the late 1970s. It is a free Windows game.
 
 Every place across the lane has its own note, low on the left and high on the
 right. Press a key to hear the pins that are left. Then stop the moving aim on

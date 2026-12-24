@@ -83,7 +83,7 @@ def side_text(aim):
 
 class App(Shell):
     NAME = "LED Bowling"
-    VERSION = "1.0.0"                    # keep the same as pyproject.toml
+    VERSION = "1.0.1"                    # keep the same as pyproject.toml
     CHANNELS = {
         "aim": "Aim and power volume", "ball": "Ball volume",
         "pins 0": "Pin volume", "pins 1": "Pin volume",
