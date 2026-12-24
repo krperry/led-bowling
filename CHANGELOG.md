@@ -1,0 +1,21 @@
+# Changelog
+
+The version is in `main.py` and `pyproject.toml`, and a test checks that they
+match.
+
+## 1.0.0, 24 December 2026
+
+The first version. The automatic tests pass, but blind players have not tested
+it yet, and their reports are very welcome.
+
+- Ten-pin bowling with regulation scoring, for one to four players
+- A moving aim, a power meter, and hooks if you like
+- A simple game in which you move the aim and bumpers guard the gutters
+- The same note for a pin and for the aim that hits it
+- Practice with a full rack or twelve sets of spares
+- Speech through JAWS, NVDA, other screen readers or Windows
+- Stereo or mono, with a note for every place across the lane
+- Practice, sound lessons and a sound quiz
+- An opening announcement and the script that makes it
+- A Windows installer
+- Open source under the MIT License
