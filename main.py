@@ -6,8 +6,9 @@ import shell
 from game import (AIM, AIM_WIDTH, AIMS, FALL, OVER, POWER, READY,
                   RIGHT_POWER, ROLL, SHOW, STAND, STANDS, SWEEPS, Game,
                   Rules, pin_aim)
-from original import (DRILLS, KIND, MORE, ORIGINAL, SPEED_OPTION,
-                      OriginalFirst, lessons, newer, or_original)
+from gamemenu import (DRILLS, EXTENDED, HOW_EXTENDED, ORIGINAL,
+                      THE_ORIGINAL, choices)
+from original import OriginalFirst, lessons, newer, or_original
 from picture import Lane
 from pins import PINS, RACK
 from shell import LEARN, ON_OFF, QUIZ, VOLUMES, Shell, plural
@@ -71,8 +72,8 @@ GUIDE = [
     "aim one note after the bell.",
     "In Spares, choose the pins you want to practice, or all the common "
     "ones. Press P to hear them, and match the note.",
-    "To slow the aim down, or to move it yourself, change The aim in the "
-    "Custom game menu. Practice uses it too.",
+    "To slow the aim down, or to move it yourself, change The aim in "
+    "Options. Practice uses it too.",
     "If you always seem late, your headphones may add a delay. Wireless ones "
     "often do. Set it under Sound delay in Settings.",
 ]
@@ -86,7 +87,7 @@ def side_text(aim):
 
 class App(OriginalFirst, Shell):
     NAME = "LED Bowling"
-    VERSION = "1.1.0"                    # keep the same as pyproject.toml
+    VERSION = "1.2.0"                    # keep the same as pyproject.toml
     CHANNELS = {
         "aim": "Aim and power volume", "ball": "Ball volume",
         "pins 0": "Pin volume", "pins 1": "Pin volume",
@@ -95,14 +96,17 @@ class App(OriginalFirst, Shell):
     VOLUME_LINES = ("Aim and power volume", "Ball volume", "Pin volume",
                     "Score volume")
     HANDHELD = handheld.Handheld
-    KINDS = {ORIGINAL: "",
-             "new, a whole game": "Bowl a game",
-             "new, simple game": "Simple game",
-             "new, two players": "Two players",
-             "new, custom": "Start the custom game"}
+    GAMES = {
+        ORIGINAL: (THE_ORIGINAL,),
+        EXTENDED: ("Bowl a game", "Simple game", "Two players",
+                   "Custom game")}
+    GAME_OPTIONS = {
+        ORIGINAL: [*handheld.OPTIONS],
+        EXTENDED: ["Players", "The aim", "Hooks",
+                   "Bumpers instead of gutters", DRILLS]}
     AGAIN = ("Start this game again",)
     OPTIONS = {
-        KIND: (tuple(KINDS), ORIGINAL),
+        **choices(GAMES),
         **handheld.OPTIONS,
         "Players": (("1", "2", "3", "4"), "1"),
         "The aim": (("moves slowly", "moves", "moves fast", ARROWS_AIM),
@@ -116,20 +120,16 @@ class App(OriginalFirst, Shell):
         "Pin volume": (VOLUMES, "100"),
         "Score volume": (VOLUMES, "80")}
     PAGES = {
-        "Main menu": ["Play", "Options", "High scores", "Settings", "Help"],
-        "Options": [KIND, *handheld.OPTIONS, MORE, DRILLS],
-        MORE: [
-            "Players", "The aim", "Hooks", "Bumpers instead of gutters"],
         DRILLS: [
             "Full rack", "Spares", "Pins to practice", "Practice guide"],
         "Settings": ["Sound delay"],
         "Help": [
-            LEARN, QUIZ, "How to play", "How to play the new kinds",
+            LEARN, QUIZ, "How to play", HOW_EXTENDED,
             "Where the pins are", "Full help page", "About"],
         "Game menu": ["Go on with the game", "Start this game again",
                       "Settings", "Help", "Leave the game"]}
     TEXTS = {
-        "How to play": handheld.HELP, "How to play the new kinds": HELP,
+        "How to play": handheld.HELP, HOW_EXTENDED: HELP,
         "Practice guide": GUIDE,
         "Where the pins are": PIN_MAP,
         "About": [f"{NAME}, version {VERSION}. It plays like Mattel "
@@ -169,7 +169,7 @@ class App(OriginalFirst, Shell):
                 "Simple game. You move the aim, and there are no gutters. ",
                 "simple"),
             "Two players": lambda: self.start(Rules(2), "Two players. "),
-            "Start the custom game": lambda: self.start(Rules(
+            "Custom game": lambda: self.start(Rules(
                 int(c["Players"]), self.sweep, c["Hooks"] == "on",
                 c["Bumpers instead of gutters"] == "on"), "Custom game. "),
             "Full rack": lambda: self.start(

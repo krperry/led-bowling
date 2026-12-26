@@ -16,14 +16,14 @@ other, and playing by ear is not an easier game.
    and press the Space bar.
 6. Don't press Left or Right Arrow while the ball rolls. That is a foul.
 
-F1 tells you what to do at any time. The rest of this page is about the new
-kinds of game. Their practice is in Options, under Practice for the new kinds
-of game.
+F1 tells you what to do at any time. The rest of this page is about the
+extended games. Their practice is in Options, under Practice, when Game type
+is extended.
 
-## The first ten minutes with the new kinds
+## The first ten minutes with the extended games
 
-1. In Options, choose a new kind of game. In Help, open Learn the sounds. Play
-   the aims from left to right.
+1. In the main menu, set Game type to extended. In Help, open Learn the
+   sounds. Play the aims from left to right.
 2. Open Where the pins are, and read it once.
 3. Start a Simple game. Press Space, press Right Arrow once, press Space, then
    hold Space and let go on the bell. Do that for every first ball.

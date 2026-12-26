@@ -24,12 +24,13 @@ li { margin: .4rem 0; }
 <ul>
 <li><a href="#start">Start</a></li>
 <li><a href="#how-to-play">How to play</a></li>
-<li><a href="#options">Options</a></li>
-<li><a href="#how-to-play-the-new-kinds">How to play the new kinds</a></li>
-<li><a href="#keys-of-the-new-kinds">Keys of the new kinds</a></li>
+<li><a href="#choose-a-game">Choose a game</a></li>
+<li><a href="#options-of-the-original">Options of the original</a></li>
+<li><a href="#how-to-play-the-extended-games">How to play the extended games</a></li>
+<li><a href="#keys-of-the-extended-games">Keys of the extended games</a></li>
 <li><a href="#where-the-pins-are">Where the pins are</a></li>
-<li><a href="#rules-of-the-new-kinds">Rules of the new kinds</a></li>
-<li><a href="#the-new-kinds-of-games">The new kinds of games</a></li>
+<li><a href="#rules-of-the-extended-games">Rules of the extended games</a></li>
+<li><a href="#the-extended-games">The extended games</a></li>
 <li><a href="#settings">Settings</a></li>
 <li><a href="#menus">Menus</a></li>
 <li><a href="#by-ear">Playing LED Bowling by ear</a></li>
@@ -37,7 +38,7 @@ li { margin: .4rem 0; }
 </nav>
 <p>Mattel's Bowling of 1980, made again for blind and sighted players. You can play it entirely by ear. Sighted players get a lane made of lights. Both play the same game by the same rules.</p>
 <p>Put the ball in its place, let it roll, and tilt it into the pocket.</p>
-<p>Play starts the original. Everything that is different from it is a choice in Options, such as newer kinds of game.</p>
+<p>Play starts the original. To play the newer games, set Game type in the main menu to extended.</p>
 <h2 id="start">Start</h2>
 <p>On Windows, download the installer from the <a href="https://github.com/krperry/led-bowling/releases/latest">latest release</a> and run it. You do not need Python or an administrator password. The installer is not signed, so Windows may warn about it.</p>
 <p>To run from the source code instead, install <a href="https://docs.astral.sh/uv/">uv</a> and use:</p>
@@ -63,21 +64,28 @@ li { margin: .4rem 0; }
 <tr><th scope="row">Backspace</th><td>The last message again</td></tr>
 <tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr>
 <tr><th scope="row">Escape</th><td>Stop the game and open the game menu</td></tr></tbody></table>
-<h2 id="options">Options</h2>
-<ul><li><strong>Kind of game:</strong> the original, or one of the newer kinds below</li>
-<li><strong>Ball speed:</strong> 1, 2, 3, 4, 5, 6 or 7</li>
+<h2 id="choose-a-game">Choose a game</h2>
+<p>The main menu has these lines, in this order:</p>
+<ol><li><strong>Play</strong> starts the chosen game at once.</li>
+<li><strong>Game type</strong> is original or extended. Original is the game of the handheld. Extended has the newer games.</li>
+<li><strong>Extended game</strong> chooses one of the newer games. This line is there only when Game type is extended.</li>
+<li><strong>Options</strong> has the options of that type.</li>
+<li><strong>High scores</strong>, <strong>Settings</strong> and <strong>Help</strong> come last.</li></ol>
+<p>The game remembers what you chose, also the next time you start it.</p>
+<h2 id="options-of-the-original">Options of the original</h2>
+<ul><li><strong>Ball speed:</strong> 1, 2, 3, 4, 5, 6 or 7</li>
 <li><strong>Bowlers:</strong> 1 or 2</li></ul>
 <p>Games for one player count for the high scores, with any of these choices.</p>
 <p>The sounds and speech for blind players are on at first. Turn them off in Settings, under Sounds for blind players, and only the sounds of the handheld are left.</p>
 <p>RESEARCH.md says how the original was studied and what is not known.</p>
-<h2 id="how-to-play-the-new-kinds">How to play the new kinds</h2>
-<p>Choose one in Options, under Kind of game. Their practice is there too, under Practice for the new kinds of game.</p>
+<h2 id="how-to-play-the-extended-games">How to play the extended games</h2>
+<p>Set Game type to extended, and choose one under Extended game. Their practice is in Options, under Practice.</p>
 <ol><li>Choose your place with Left and Right Arrow. Press the Space bar.</li>
 <li>The aim moves across the lane and back. Press the Space bar to stop it. The note with a bell in it, or the yellow 0, is at pin 1.</li>
 <li>Hold the Space bar. The power climbs. Let go on the note with a bell in it, or at the marked light.</li>
 <li>Listen to the ball and the pins, or watch them. Then roll the second ball at the pins that are left. Press P to hear where they are.</li></ol>
 <p>The best place to hit is just beside pin 1: one note after the bell, or one before it.</p>
-<h2 id="keys-of-the-new-kinds">Keys of the new kinds</h2>
+<h2 id="keys-of-the-extended-games">Keys of the extended games</h2>
 <table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Left and Right Arrow</th><td>Choose your place. In a simple game, move the aim too.</td></tr>
 <tr><th scope="row">Space bar</th><td>Go on. Stop the aim. Then hold it for the power and let go to throw.</td></tr>
 <tr><th scope="row">Down Arrow</th><td>Go back, while the ball is still in your hand</td></tr>
@@ -105,7 +113,7 @@ li { margin: .4rem 0; }
 <tr><th scope="row">7</th><td>5 left</td></tr>
 <tr><th scope="row">10</th><td>5 right</td></tr></tbody></table>
 <p>An aim at 6, on either side, ends in the gutter.</p>
-<h2 id="rules-of-the-new-kinds">Rules of the new kinds</h2>
+<h2 id="rules-of-the-extended-games">Rules of the extended games</h2>
 <ul><li>The scoring is that of regulation ten-pin bowling. A game has ten frames, with up to two balls each.</li>
 <li>A strike is all ten pins with the first ball. It counts 10 and the next two balls.</li>
 <li>A spare is the rest with the second ball. It counts 10 and the next ball.</li>
@@ -113,7 +121,7 @@ li { margin: .4rem 0; }
 <li>The power has ten lights, and the seventh is right. Every ball strays a tiny bit. The farther the power is from right, the more it strays. More power also makes the pins fly harder.</li>
 <li>A hook has up to three presses. It works until the ball is halfway, and bends the ball in the second half.</li>
 <li>There is no hurry. The game waits for you before every ball.</li></ul>
-<h2 id="the-new-kinds-of-games">The new kinds of games</h2>
+<h2 id="the-extended-games">The extended games</h2>
 <ul><li><strong>Bowl a game:</strong> the aim moves, and there are no hooks.</li>
 <li><strong>Simple game:</strong> you move the aim yourself with the arrows, and bumpers keep the ball out of the gutters. This is a good first game. It has a high score of its own.</li>
 <li><strong>Two players:</strong> you take turns, frame by frame.</li>
@@ -142,9 +150,9 @@ li { margin: .4rem 0; }
 <li>You hear a beep for each pin that falls. Then you hear how many.</li>
 <li>If pins are left, press P. Each has a note. Put the ball at the same note, and press the Space bar.</li>
 <li>Don't press Left or Right Arrow while the ball rolls. That is a foul.</li></ol>
-<p>F1 tells you what to do at any time. The rest of this page is about the new kinds of game. Their practice is in Options, under Practice for the new kinds of game.</p>
-<h3 id="the-first-ten-minutes-with-the-new-kinds">The first ten minutes with the new kinds</h3>
-<ol><li>In Options, choose a new kind of game. In Help, open Learn the sounds. Play the aims from left to right.</li>
+<p>F1 tells you what to do at any time. The rest of this page is about the extended games. Their practice is in Options, under Practice, when Game type is extended.</p>
+<h3 id="the-first-ten-minutes-with-the-extended-games">The first ten minutes with the extended games</h3>
+<ol><li>In the main menu, set Game type to extended. In Help, open Learn the sounds. Play the aims from left to right.</li>
 <li>Open Where the pins are, and read it once.</li>
 <li>Start a Simple game. Press Space, press Right Arrow once, press Space, then hold Space and let go on the bell. Do that for every first ball.</li>
 <li>After the ball, press P. Then move the aim until its note is the same as the pin's.</li>

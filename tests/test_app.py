@@ -291,21 +291,20 @@ def test_two_players_are_told_whose_turn_it_is(app):
     assert "Player 2. Frame 1." in app.go_on_text()
 
 
+ALL_GAMES = [*main.App.GAMES[main.EXTENDED], *main.App.PAGES[main.DRILLS]]
+
+
 def test_every_kind_of_game_starts_and_draws(app):
-    kinds = [*list(main.App.KINDS)[1:], *main.App.PAGES.get(main.DRILLS, [])]
-    for kind in kinds:
-        for line in ("Play" if kind in main.App.KINDS else kind,):
-            app.chosen[main.KIND] = (kind if line == "Play" else
-                                     main.ORIGINAL)
-            if line in app.actions():
-                app.leave_game()
-                app.actions()[line]()
-                assert app.page == "game", line
-                app.draw()
-                throw(app)
-                app.draw()
-                end_ball(app)
-                app.draw()
+    for line in ALL_GAMES:
+        if line in app.actions():
+            app.leave_game()
+            app.actions()[line]()
+            assert app.page == "game", line
+            app.draw()
+            throw(app)
+            app.draw()
+            end_ball(app)
+            app.draw()
 
 
 def test_every_set_of_pins_can_be_practiced(app):

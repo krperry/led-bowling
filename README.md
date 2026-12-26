@@ -6,8 +6,8 @@ the same game by the same rules.
 
 Put the ball in its place, let it roll, and tilt it into the pocket.
 
-Play starts the original. Everything that is different from it is a choice in
-Options, such as newer kinds of game.
+Play starts the original. To play the newer games, set Game type in the main
+menu to extended.
 
 ## Start
 
@@ -69,9 +69,22 @@ and G for everything.
 | F1 | What to do now. Press it again for the full help page. |
 | Escape | Stop the game and open the game menu |
 
-## Options
+## Choose a game
 
-- **Kind of game:** the original, or one of the newer kinds below
+The main menu has these lines, in this order:
+
+1. **Play** starts the chosen game at once.
+2. **Game type** is original or extended. Original is the game of the
+   handheld. Extended has the newer games.
+3. **Extended game** chooses one of the newer games. This line is there only
+   when Game type is extended.
+4. **Options** has the options of that type.
+5. **High scores**, **Settings** and **Help** come last.
+
+The game remembers what you chose, also the next time you start it.
+
+## Options of the original
+
 - **Ball speed:** 1, 2, 3, 4, 5, 6 or 7
 - **Bowlers:** 1 or 2
 
@@ -84,10 +97,10 @@ are left.
 [RESEARCH.md](RESEARCH.md) says how the original was studied and what is not
 known.
 
-## How to play the new kinds
+## How to play the extended games
 
-Choose one in Options, under Kind of game. Their practice is there too, under
-Practice for the new kinds of game.
+Set Game type to extended, and choose one under Extended game. Their practice
+is in Options, under Practice.
 
 1. Choose your place with Left and Right Arrow. Press the Space bar.
 2. The aim moves across the lane and back. Press the Space bar to stop it. The
@@ -100,7 +113,7 @@ Practice for the new kinds of game.
 The best place to hit is just beside pin 1: one note after the bell, or one
 before it.
 
-## Keys of the new kinds
+## Keys of the extended games
 
 | Key | What it does |
 |---|---|
@@ -141,7 +154,7 @@ point at each pin:
 
 An aim at 6, on either side, ends in the gutter.
 
-## Rules of the new kinds
+## Rules of the extended games
 
 - The scoring is that of regulation ten-pin bowling. A game has ten frames,
   with up to two balls each.
@@ -157,7 +170,7 @@ An aim at 6, on either side, ends in the gutter.
   bends the ball in the second half.
 - There is no hurry. The game waits for you before every ball.
 
-## The new kinds of games
+## The extended games
 
 - **Bowl a game:** the aim moves, and there are no hooks.
 - **Simple game:** you move the aim yourself with the arrows, and bumpers keep
@@ -238,10 +251,11 @@ line](https://cli.github.com/).
 
 - `classic.py`: the rules of the original, with no sound, picture or keys
 - `handheld.py`: the keys, words and sounds of the original
-- `original.py`: starts the original or a newer kind of game
-- `game.py`: the rules of the new kinds of game
+- `original.py`: starts the original or an extended game
+- `game.py`: the rules of the extended games
 
 - `engine.py`: the steady clock under the rules
+- `gamemenu.py`: the main menu, with the games and their options
 - `main.py`: this game's keys, words and use of sounds
 - `shell.py`: menus, speech, settings and the window
 - `sounds.py` and `waves.py`: every sound, made from arithmetic

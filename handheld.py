@@ -33,8 +33,8 @@ HELP = [
     "after the tenth frame are called frames 11 and 12.",
     "To ask: S for the score, F for every frame, L for the ball, P for the "
     "pins, and G for everything.",
-    "Options has the 7 speeds of the handheld, and one or two bowlers. Kind "
-    f"of game has the newer games. {INDICATORS}, in Settings, turns the added "
+    "Options has the 7 speeds of the handheld, and one or two bowlers. Game "
+    f"type has the newer games. {INDICATORS}, in Settings, turns the added "
     "sounds and speech off.",
 ]
 
