@@ -292,12 +292,14 @@ def test_two_players_are_told_whose_turn_it_is(app):
 
 
 def test_every_kind_of_game_starts_and_draws(app):
-    for page in ("Main menu", "Custom game", "Practice"):
-        for line in main.App.PAGES[page]:
+    kinds = [*list(main.App.KINDS)[1:], *main.App.PAGES.get(main.DRILLS, [])]
+    for kind in kinds:
+        for line in ("Play" if kind in main.App.KINDS else kind,):
+            app.chosen[main.KIND] = (kind if line == "Play" else
+                                     main.ORIGINAL)
             if line in app.actions():
                 app.leave_game()
-                app.page, app.choice = page, main.App.PAGES[page].index(line)
-                app.key(pygame.K_RETURN)
+                app.actions()[line]()
                 assert app.page == "game", line
                 app.draw()
                 throw(app)

@@ -4,10 +4,26 @@ You need no sight, no stereo and no fast speech to play. The sounds and the
 picture show the same game at the same moment. Neither tells more than the
 other, and playing by ear is not an easier game.
 
-## The first ten minutes
+## The original game by ear
 
-1. In the main menu, open Practice, then Learn the sounds. Play the aims from
-   left to right.
+1. In Help, open Learn the sounds. Play the seven places of the ball. The
+   middle has a bell in it.
+2. Choose Play. Press Right Arrow twice, and then the Space bar.
+3. Press A once, right away. You hear the ball go one place to the left. It is
+   in the pocket now, one place beside the middle.
+4. You hear a beep for each pin that falls. Then you hear how many.
+5. If pins are left, press P. Each has a note. Put the ball at the same note,
+   and press the Space bar.
+6. Don't press Left or Right Arrow while the ball rolls. That is a foul.
+
+F1 tells you what to do at any time. The rest of this page is about the new
+kinds of game. Their practice is in Options, under Practice for the new kinds
+of game.
+
+## The first ten minutes with the new kinds
+
+1. In Options, choose a new kind of game. In Help, open Learn the sounds. Play
+   the aims from left to right.
 2. Open Where the pins are, and read it once.
 3. Start a Simple game. Press Space, press Right Arrow once, press Space, then
    hold Space and let go on the bell. Do that for every first ball.
@@ -103,7 +119,7 @@ Backspace says the last message again.
 
 The automatic tests check that sounds match the game, and that a scripted
 player can play using only the sounds. When this was written, no blind person
-had tested version 1.0.0. Nor had it been tried with each screen reader, or by
+had tested version 1.1.0. Nor had it been tried with each screen reader, or by
 a person judging whether the sounds are pleasant and easy to tell apart.
 Please report what you find at [the project's issues
 page](https://github.com/krperry/led-bowling/issues).

@@ -1,4 +1,5 @@
-Welcome to LED Bowling! Ten glowing pins are waiting at the end of the lane.
-Line up your ball, set your power, and listen as it rolls toward the pins.
+Welcome to LED Bowling! The lane of nineteen eighty is back, in little red
+lights. Put your ball in its place, let it roll, and curve it right into
+the pocket. Count the pins as they fall.
 
-Pick up that spare, or go for a strike!
+Ten pins are waiting. Go for the strike!

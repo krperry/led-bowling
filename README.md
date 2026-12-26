@@ -1,12 +1,13 @@
 # LED Bowling
 
-Ten-pin bowling in the style of the LED handhelds of the late 1970s. Choose
-your place, stop the aim, let go at the right power, and hear the ball roll
-and the pins fall. You can play it entirely by ear. Sighted players get a
-lane, pins and a score sheet made of lights. Both play the same game by the
-same rules.
+Mattel's Bowling of 1980, made again for blind and sighted players. You can
+play it entirely by ear. Sighted players get a lane made of lights. Both play
+the same game by the same rules.
 
-Bowl alone, or take turns with up to four people at one computer.
+Put the ball in its place, let it roll, and tilt it into the pocket.
+
+Play starts the original. Everything that is different from it is a choice in
+Options, such as newer kinds of game.
 
 ## Start
 
@@ -23,10 +24,70 @@ and use:
 It speaks through JAWS, NVDA or another running screen reader, and uses
 Windows speech if there is none.
 
-New to the game? Open Practice, then Learn the sounds.
+New to the game? Open Help, then Learn the sounds.
 [ACCESSIBILITY.md](ACCESSIBILITY.md) teaches the whole game by ear.
 
 ## How to play
+
+Left and Right Arrow are the two side buttons. They move the ball to one of 7
+columns. Each has a note, low on the left and high on the right. The one in
+the middle has a bell in it. Press Space to let the ball roll.
+
+Hold A to tilt the game to the left, or D to the right. A short press moves
+the ball one column. If you hold the key too long, the ball falls into the
+gutter.
+
+Don't touch Left or Right Arrow while the ball rolls. That is a foul, and the
+ball is wasted.
+
+The best way to a strike is to curve into the pocket: the column just left or
+right of the middle, from the outside. For example, start 2 to the right and
+press A once.
+
+You hear a short beep for each pin that falls, and rising tones for a strike.
+P plays the pins that stand and tells them.
+
+The score is that of real bowling. A strike counts 10 and the next two balls,
+and a spare 10 and the next ball. As on the handheld, the points of a strike
+or spare come when those balls are rolled. The bonus balls after the tenth
+frame are called frames 11 and 12.
+
+To ask: S for the score, F for every frame, L for the ball, P for the pins,
+and G for everything.
+
+| Key | What it does |
+|---|---|
+| Left and Right Arrow | Move the ball before the roll. During the roll they are a foul. |
+| Space bar | Let the ball roll |
+| A and D | Tilt to the left or right |
+| P | The pins that stand, as notes and in words |
+| S | Score |
+| F | Every frame |
+| L | Where the ball is |
+| G | Everything about the game |
+| Backspace | The last message again |
+| F1 | What to do now. Press it again for the full help page. |
+| Escape | Stop the game and open the game menu |
+
+## Options
+
+- **Kind of game:** the original, or one of the newer kinds below
+- **Ball speed:** 1, 2, 3, 4, 5, 6 or 7
+- **Bowlers:** 1 or 2
+
+Games for one player count for the high scores, with any of these choices.
+
+The sounds and speech for blind players are on at first. Turn them off in
+Settings, under Sounds for blind players, and only the sounds of the handheld
+are left.
+
+[RESEARCH.md](RESEARCH.md) says how the original was studied and what is not
+known.
+
+## How to play the new kinds
+
+Choose one in Options, under Kind of game. Their practice is there too, under
+Practice for the new kinds of game.
 
 1. Choose your place with Left and Right Arrow. Press the Space bar.
 2. The aim moves across the lane and back. Press the Space bar to stop it. The
@@ -39,7 +100,7 @@ New to the game? Open Practice, then Learn the sounds.
 The best place to hit is just beside pin 1: one note after the bell, or one
 before it.
 
-## Keys
+## Keys of the new kinds
 
 | Key | What it does |
 |---|---|
@@ -80,7 +141,7 @@ point at each pin:
 
 An aim at 6, on either side, ends in the gutter.
 
-## Rules
+## Rules of the new kinds
 
 - The scoring is that of regulation ten-pin bowling. A game has ten frames,
   with up to two balls each.
@@ -96,7 +157,7 @@ An aim at 6, on either side, ends in the gutter.
   bends the ball in the second half.
 - There is no hurry. The game waits for you before every ball.
 
-## Kinds of games
+## The new kinds of games
 
 - **Bowl a game:** the aim moves, and there are no hooks.
 - **Simple game:** you move the aim yourself with the arrows, and bumpers keep
@@ -175,7 +236,10 @@ line](https://cli.github.com/).
 
 ## Files
 
-- `game.py`: the rules, with no sound, picture or keys
+- `classic.py`: the rules of the original, with no sound, picture or keys
+- `handheld.py`: the keys, words and sounds of the original
+- `original.py`: starts the original or a newer kind of game
+- `game.py`: the rules of the new kinds of game
 
 - `engine.py`: the steady clock under the rules
 - `main.py`: this game's keys, words and use of sounds
@@ -200,6 +264,5 @@ The installer also contains Python, pygame-ce (LGPL), numpy,
 accessible_output2 and other libraries under their own licenses. Their texts
 are in the `licenses` folder where the game is installed.
 
-This is a new game in the style of the late 1970s. It is not connected with
-Mattel or any other maker, and contains no part of their programs, manuals or
-artwork.
+This is a fan-made game. It is not connected with Mattel, and contains no part
+of its programs, manuals, recordings or artwork.

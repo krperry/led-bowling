@@ -1,33 +1,51 @@
 # Research
 
-LED Bowling is a new design. This says what was read about the handhelds that
-inspired it, and what is different on purpose.
+The game that Play starts is Mattel's Bowling of 1980. This says what is known
+about it, how it was found, and what is a guess.
 
 ## Sources
 
-Read on 24 December 2026:
+Read on 24 and 25 December 2026:
 
+- **Manual:** [Internet
+  Archive](https://archive.org/details/manuals-handheld-games-Mattel-Bowling)
+- **Video:** [YouTube,
+  7sdyktRtmRA](https://www.youtube.com/watch?v=7sdyktRtmRA), used for the roll
+  and the sound of the pins
 - [Handheld Empire's list of Mattel
   games](https://handheldempire.com/manufacturer.jsp?manufacturer=40)
 
-Not available to the program that did the research, so nothing here relies on
-it:
+## How it plays
 
-- [The manual of Mattel's
-  Bowling](https://www.manualslib.com/manual/1240227/Mattel-Bowling.html)
+| Fact | Finding | Source |
+|---|---|---|
+| Lights | 10 pins, the ball, and a small display | manual, video |
+| Before the roll | the two side buttons move the ball; let go, and it rolls | manual |
+| Curve | tilt the game; too much, and the ball is in the gutter | manual |
+| Foul | touching a side button during the roll; the ball is wasted, with a falling tone | manual |
+| Best ball | a curve into the pocket between pin 1 and one behind it | manual |
+| Speeds | 7 | manual |
+| Score | real bowling; bonus balls are frames 11 and 12 | manual |
+| The ball in the video | a row in about 0.09 s; the owner does not say at which speed | video |
+| Pins | fall one after the other, with about 3531 Hz | video |
 
-## What the sources say
+## Guesses
 
-Mattel sold an LED handheld named Bowling. Handheld Empire gives model 1995,
-1980, for one player, with one 9-volt battery. No source that could be read
-describes how it plays.
+- The time of each of the seven speeds. The one in the video is number 5 here.
+- How many places the ball can start from. Here there are seven.
+- How the pins knock each other down. A falling pin may knock down the ones
+  behind it, and most often after a curve into the pocket.
+- The notes of the other sounds
 
-The scoring is that of regulation ten-pin bowling, which is common knowledge.
+## Not in the original
 
-## Different on purpose
+- A and D take the place of tilting the handheld.
+- The sounds that tell a blind player what the lights show, and all speech.
+  One setting turns them off.
 
-Everything about play except the sport's own scoring is an original choice for
-this game:
+## The new kinds of game
+
+They are not from any handheld. These are their own ideas:
 
 - Seven places, a moving aim with thirteen steps, and a power meter
 - Notes that tie the aim, the ball and the pins together
@@ -46,5 +64,6 @@ this game:
   Football, by the same author, under the MIT License.
 - **Icon:** drawn by `picture.py`.
 
-No program, manual, picture or sound of an old handheld was copied or run for
-this game.
+No program, picture or recording of the handheld is in this game. Its sounds
+are made again from arithmetic. The manual and the videos were only used to
+learn how it plays.

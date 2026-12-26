@@ -24,30 +24,60 @@ li { margin: .4rem 0; }
 <ul>
 <li><a href="#start">Start</a></li>
 <li><a href="#how-to-play">How to play</a></li>
-<li><a href="#keys">Keys</a></li>
+<li><a href="#options">Options</a></li>
+<li><a href="#how-to-play-the-new-kinds">How to play the new kinds</a></li>
+<li><a href="#keys-of-the-new-kinds">Keys of the new kinds</a></li>
 <li><a href="#where-the-pins-are">Where the pins are</a></li>
-<li><a href="#rules">Rules</a></li>
-<li><a href="#kinds-of-games">Kinds of games</a></li>
+<li><a href="#rules-of-the-new-kinds">Rules of the new kinds</a></li>
+<li><a href="#the-new-kinds-of-games">The new kinds of games</a></li>
 <li><a href="#settings">Settings</a></li>
 <li><a href="#menus">Menus</a></li>
 <li><a href="#by-ear">Playing LED Bowling by ear</a></li>
 </ul>
 </nav>
-<p>Ten-pin bowling in the style of the LED handhelds of the late 1970s. Choose your place, stop the aim, let go at the right power, and hear the ball roll and the pins fall. You can play it entirely by ear. Sighted players get a lane, pins and a score sheet made of lights. Both play the same game by the same rules.</p>
-<p>Bowl alone, or take turns with up to four people at one computer.</p>
+<p>Mattel's Bowling of 1980, made again for blind and sighted players. You can play it entirely by ear. Sighted players get a lane made of lights. Both play the same game by the same rules.</p>
+<p>Put the ball in its place, let it roll, and tilt it into the pocket.</p>
+<p>Play starts the original. Everything that is different from it is a choice in Options, such as newer kinds of game.</p>
 <h2 id="start">Start</h2>
 <p>On Windows, download the installer from the <a href="https://github.com/krperry/led-bowling/releases/latest">latest release</a> and run it. You do not need Python or an administrator password. The installer is not signed, so Windows may warn about it.</p>
 <p>To run from the source code instead, install <a href="https://docs.astral.sh/uv/">uv</a> and use:</p>
 <pre><code>uv run main.py</code></pre>
 <p>It speaks through JAWS, NVDA or another running screen reader, and uses Windows speech if there is none.</p>
-<p>New to the game? Open Practice, then Learn the sounds. <a href="#by-ear">ACCESSIBILITY.md</a> teaches the whole game by ear.</p>
+<p>New to the game? Open Help, then Learn the sounds. <a href="#by-ear">ACCESSIBILITY.md</a> teaches the whole game by ear.</p>
 <h2 id="how-to-play">How to play</h2>
+<p>Left and Right Arrow are the two side buttons. They move the ball to one of 7 columns. Each has a note, low on the left and high on the right. The one in the middle has a bell in it. Press Space to let the ball roll.</p>
+<p>Hold A to tilt the game to the left, or D to the right. A short press moves the ball one column. If you hold the key too long, the ball falls into the gutter.</p>
+<p>Don't touch Left or Right Arrow while the ball rolls. That is a foul, and the ball is wasted.</p>
+<p>The best way to a strike is to curve into the pocket: the column just left or right of the middle, from the outside. For example, start 2 to the right and press A once.</p>
+<p>You hear a short beep for each pin that falls, and rising tones for a strike. P plays the pins that stand and tells them.</p>
+<p>The score is that of real bowling. A strike counts 10 and the next two balls, and a spare 10 and the next ball. As on the handheld, the points of a strike or spare come when those balls are rolled. The bonus balls after the tenth frame are called frames 11 and 12.</p>
+<p>To ask: S for the score, F for every frame, L for the ball, P for the pins, and G for everything.</p>
+<table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Left and Right Arrow</th><td>Move the ball before the roll. During the roll they are a foul.</td></tr>
+<tr><th scope="row">Space bar</th><td>Let the ball roll</td></tr>
+<tr><th scope="row">A and D</th><td>Tilt to the left or right</td></tr>
+<tr><th scope="row">P</th><td>The pins that stand, as notes and in words</td></tr>
+<tr><th scope="row">S</th><td>Score</td></tr>
+<tr><th scope="row">F</th><td>Every frame</td></tr>
+<tr><th scope="row">L</th><td>Where the ball is</td></tr>
+<tr><th scope="row">G</th><td>Everything about the game</td></tr>
+<tr><th scope="row">Backspace</th><td>The last message again</td></tr>
+<tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr>
+<tr><th scope="row">Escape</th><td>Stop the game and open the game menu</td></tr></tbody></table>
+<h2 id="options">Options</h2>
+<ul><li><strong>Kind of game:</strong> the original, or one of the newer kinds below</li>
+<li><strong>Ball speed:</strong> 1, 2, 3, 4, 5, 6 or 7</li>
+<li><strong>Bowlers:</strong> 1 or 2</li></ul>
+<p>Games for one player count for the high scores, with any of these choices.</p>
+<p>The sounds and speech for blind players are on at first. Turn them off in Settings, under Sounds for blind players, and only the sounds of the handheld are left.</p>
+<p>RESEARCH.md says how the original was studied and what is not known.</p>
+<h2 id="how-to-play-the-new-kinds">How to play the new kinds</h2>
+<p>Choose one in Options, under Kind of game. Their practice is there too, under Practice for the new kinds of game.</p>
 <ol><li>Choose your place with Left and Right Arrow. Press the Space bar.</li>
 <li>The aim moves across the lane and back. Press the Space bar to stop it. The note with a bell in it, or the yellow 0, is at pin 1.</li>
 <li>Hold the Space bar. The power climbs. Let go on the note with a bell in it, or at the marked light.</li>
 <li>Listen to the ball and the pins, or watch them. Then roll the second ball at the pins that are left. Press P to hear where they are.</li></ol>
 <p>The best place to hit is just beside pin 1: one note after the bell, or one before it.</p>
-<h2 id="keys">Keys</h2>
+<h2 id="keys-of-the-new-kinds">Keys of the new kinds</h2>
 <table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Left and Right Arrow</th><td>Choose your place. In a simple game, move the aim too.</td></tr>
 <tr><th scope="row">Space bar</th><td>Go on. Stop the aim. Then hold it for the power and let go to throw.</td></tr>
 <tr><th scope="row">Down Arrow</th><td>Go back, while the ball is still in your hand</td></tr>
@@ -75,7 +105,7 @@ li { margin: .4rem 0; }
 <tr><th scope="row">7</th><td>5 left</td></tr>
 <tr><th scope="row">10</th><td>5 right</td></tr></tbody></table>
 <p>An aim at 6, on either side, ends in the gutter.</p>
-<h2 id="rules">Rules</h2>
+<h2 id="rules-of-the-new-kinds">Rules of the new kinds</h2>
 <ul><li>The scoring is that of regulation ten-pin bowling. A game has ten frames, with up to two balls each.</li>
 <li>A strike is all ten pins with the first ball. It counts 10 and the next two balls.</li>
 <li>A spare is the rest with the second ball. It counts 10 and the next ball.</li>
@@ -83,7 +113,7 @@ li { margin: .4rem 0; }
 <li>The power has ten lights, and the seventh is right. Every ball strays a tiny bit. The farther the power is from right, the more it strays. More power also makes the pins fly harder.</li>
 <li>A hook has up to three presses. It works until the ball is halfway, and bends the ball in the second half.</li>
 <li>There is no hurry. The game waits for you before every ball.</li></ul>
-<h2 id="kinds-of-games">Kinds of games</h2>
+<h2 id="the-new-kinds-of-games">The new kinds of games</h2>
 <ul><li><strong>Bowl a game:</strong> the aim moves, and there are no hooks.</li>
 <li><strong>Simple game:</strong> you move the aim yourself with the arrows, and bumpers keep the ball out of the gutters. This is a good first game. It has a high score of its own.</li>
 <li><strong>Two players:</strong> you take turns, frame by frame.</li>
@@ -105,8 +135,16 @@ li { margin: .4rem 0; }
 <p>Use Up and Down Arrow or Tab, then Enter or Right Arrow. Left Arrow or Escape goes back. The mouse also works, but is never needed. Leaving the window stops the game. When you go on, three ticks count you in.</p>
 <h2 id="by-ear">Playing LED Bowling by ear</h2>
 <p>You need no sight, no stereo and no fast speech to play. The sounds and the picture show the same game at the same moment. Neither tells more than the other, and playing by ear is not an easier game.</p>
-<h3 id="the-first-ten-minutes">The first ten minutes</h3>
-<ol><li>In the main menu, open Practice, then Learn the sounds. Play the aims from left to right.</li>
+<h3 id="the-original-game-by-ear">The original game by ear</h3>
+<ol><li>In Help, open Learn the sounds. Play the seven places of the ball. The middle has a bell in it.</li>
+<li>Choose Play. Press Right Arrow twice, and then the Space bar.</li>
+<li>Press A once, right away. You hear the ball go one place to the left. It is in the pocket now, one place beside the middle.</li>
+<li>You hear a beep for each pin that falls. Then you hear how many.</li>
+<li>If pins are left, press P. Each has a note. Put the ball at the same note, and press the Space bar.</li>
+<li>Don't press Left or Right Arrow while the ball rolls. That is a foul.</li></ol>
+<p>F1 tells you what to do at any time. The rest of this page is about the new kinds of game. Their practice is in Options, under Practice for the new kinds of game.</p>
+<h3 id="the-first-ten-minutes-with-the-new-kinds">The first ten minutes with the new kinds</h3>
+<ol><li>In Options, choose a new kind of game. In Help, open Learn the sounds. Play the aims from left to right.</li>
 <li>Open Where the pins are, and read it once.</li>
 <li>Start a Simple game. Press Space, press Right Arrow once, press Space, then hold Space and let go on the bell. Do that for every first ball.</li>
 <li>After the ball, press P. Then move the aim until its note is the same as the pin's.</li>
@@ -155,7 +193,7 @@ li { margin: .4rem 0; }
 <li><strong>One sound hides another:</strong> turn that kind of sound down under Settings, then Volumes.</li>
 <li><strong>Lost in a game:</strong> press Escape. Everything stops, and stays stopped until you go on.</li></ul>
 <h3 id="what-has-not-been-tested">What has not been tested</h3>
-<p>The automatic tests check that sounds match the game, and that a scripted player can play using only the sounds. When this was written, no blind person had tested version 1.0.0. Nor had it been tried with each screen reader, or by a person judging whether the sounds are pleasant and easy to tell apart. Please report what you find at <a href="https://github.com/krperry/led-bowling/issues">the project's issues page</a>.</p>
+<p>The automatic tests check that sounds match the game, and that a scripted player can play using only the sounds. When this was written, no blind person had tested version 1.1.0. Nor had it been tried with each screen reader, or by a person judging whether the sounds are pleasant and easy to tell apart. Please report what you find at <a href="https://github.com/krperry/led-bowling/issues">the project's issues page</a>.</p>
 </main>
 </body>
 </html>

@@ -1,6 +1,7 @@
 """Draws the lane, the pins and the score sheet."""
 import pygame
 
+import classic
 from game import (AIM, AIM_WIDTH, AIMS, LEVELS, POWER, READY, RIGHT_POWER,
                   ROLL, STAND, STANDS, Game)
 from panel import BLACK, RED, WHITE, YELLOW, Panel
@@ -116,6 +117,39 @@ class Lane(Panel):
                 self.light(surface, (920, y + 20), "right", YELLOW, 14)
             self.window(surface, (1020, y - 14), f"PLAYER {number + 1}",
                         f"{player.sheet.score:3d}", 20)
+
+    # ---- the original game -----------------------------------------------
+    def original(self, surface, game) -> None:
+        """Ten pins at the far end, the ball, and a small display."""
+        def place(column, row):
+            return 600 + column * 54, 640 - row * 38
+
+        for n, x in ((0, 150), (1, 1050))[:len(game.sheets)]:
+            self.window(surface, (x, 24), f"PLAYER {n + 1}",
+                        f"{game.total(n):3d}", 26)
+        self.window(surface, (480, 24), "FRAME", f"{game.frame:2d}", 26)
+        self.window(surface, (720, 24), "PINS", f"{game.count:2d}", 26)
+        self.text(surface, game.mark.upper(), (600, 118), 18)
+        color = WHITE if self.contrast else WOOD
+        for side in (-1, 1):
+            for off, thick in ((205, 4), (235, 2)):
+                x = 600 + side * off
+                pygame.draw.line(surface, color, (x, 150), (x, 665), thick)
+        for column in range(-classic.EDGE, classic.EDGE + 1):
+            self.light(surface, place(column, 0), "off")
+        for pin, (column, back) in classic.PINS.items():
+            spot = 600 + column * 54, 350 - back * 52
+            if pin in game.standing:
+                self.light(surface, spot, "dot", RED, 17)
+                self.text(surface, str(pin), spot, 16, WHITE)
+            else:
+                self.light(surface, spot, "off")
+        if game.state == classic.ROLL or game.state == classic.READY:
+            x, y = place(game.column, game.row)
+            if game.in_gutter:
+                x = 600 + (220 if game.column > 0 else -220)
+            self.light(surface, (x, y), "ring" if game.in_gutter else "dot",
+                       CYAN, 18)
 
 
 def draw_icon(big: pygame.Surface) -> None:

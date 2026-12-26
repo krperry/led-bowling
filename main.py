@@ -1,10 +1,13 @@
 """LED Bowling, for blind and sighted players. Run: uv run main.py"""
 import pygame
 
+import handheld
 import shell
 from game import (AIM, AIM_WIDTH, AIMS, FALL, OVER, POWER, READY,
                   RIGHT_POWER, ROLL, SHOW, STAND, STANDS, SWEEPS, Game,
                   Rules, pin_aim)
+from original import (DRILLS, KIND, MORE, ORIGINAL, SPEED_OPTION,
+                      OriginalFirst, lessons, newer, or_original)
 from picture import Lane
 from pins import PINS, RACK
 from shell import LEARN, ON_OFF, QUIZ, VOLUMES, Shell, plural
@@ -81,16 +84,26 @@ def side_text(aim):
     return f"{abs(aim)} {'right' if aim > 0 else 'left'}"
 
 
-class App(Shell):
+class App(OriginalFirst, Shell):
     NAME = "LED Bowling"
-    VERSION = "1.0.1"                    # keep the same as pyproject.toml
+    VERSION = "1.1.0"                    # keep the same as pyproject.toml
     CHANNELS = {
         "aim": "Aim and power volume", "ball": "Ball volume",
         "pins 0": "Pin volume", "pins 1": "Pin volume",
         "pins 2": "Pin volume", "arcade": "Score volume"}
+    ALWAYS = ("arcade",)       # what the original sounds like
     VOLUME_LINES = ("Aim and power volume", "Ball volume", "Pin volume",
                     "Score volume")
+    HANDHELD = handheld.Handheld
+    KINDS = {ORIGINAL: "",
+             "new, a whole game": "Bowl a game",
+             "new, simple game": "Simple game",
+             "new, two players": "Two players",
+             "new, custom": "Start the custom game"}
+    AGAIN = ("Start this game again",)
     OPTIONS = {
+        KIND: (tuple(KINDS), ORIGINAL),
+        **handheld.OPTIONS,
         "Players": (("1", "2", "3", "4"), "1"),
         "The aim": (("moves slowly", "moves", "moves fast", ARROWS_AIM),
                     "moves"),
@@ -103,26 +116,29 @@ class App(Shell):
         "Pin volume": (VOLUMES, "100"),
         "Score volume": (VOLUMES, "80")}
     PAGES = {
-        "Main menu": ["Bowl a game", "Simple game", "Two players",
-                      "Custom game", "Practice", "High scores", "Settings",
-                      "Help"],
-        "Custom game": ["Start the custom game", "Players", "The aim",
-                        "Hooks", "Bumpers instead of gutters"],
-        "Practice": ["Full rack", "Spares", "Pins to practice",
-                     "Where the pins are", LEARN, QUIZ, "Practice guide"],
+        "Main menu": ["Play", "Options", "High scores", "Settings", "Help"],
+        "Options": [KIND, *handheld.OPTIONS, MORE, DRILLS],
+        MORE: [
+            "Players", "The aim", "Hooks", "Bumpers instead of gutters"],
+        DRILLS: [
+            "Full rack", "Spares", "Pins to practice", "Practice guide"],
         "Settings": ["Sound delay"],
-        "Help": [LEARN, "How to play", "Where the pins are",
-                 "Full help page", "About"],
+        "Help": [
+            LEARN, QUIZ, "How to play", "How to play the new kinds",
+            "Where the pins are", "Full help page", "About"],
         "Game menu": ["Go on with the game", "Start this game again",
                       "Settings", "Help", "Leave the game"]}
     TEXTS = {
-        "How to play": HELP, "Practice guide": GUIDE,
+        "How to play": handheld.HELP, "How to play the new kinds": HELP,
+        "Practice guide": GUIDE,
         "Where the pins are": PIN_MAP,
-        "About": [f"{NAME}, version {VERSION}. A new game in the style of "
-                  "the LED handhelds of the late 1970s. It is not a copy of "
-                  "any of them, and is not connected with their makers. The "
+        "About": [f"{NAME}, version {VERSION}. It plays like Mattel "
+                  "Electronics Bowling of 1980, made again from its "
+                  "manual and a video, and has newer games too. It is "
+                  "fan-made and is not connected with its makers. The "
                   "source code is at github.com/krperry/led-bowling."]}
-    RECORDS = {"standard": "Best game: {} points",
+    RECORDS = {**handheld.RECORDS,
+               "standard": "Best game: {} points",
                "simple": "Best simple game: {} points"}
     HINT = ("Arrows: place   Space: go on, hold for power   Down: back   "
             "P: pins   S: score   F1: help")
@@ -143,7 +159,7 @@ class App(Shell):
                 "moves fast": SWEEPS["fast"]}.get(self.chosen["The aim"],
                                                   0.0)
 
-    def actions(self):
+    def newer_actions(self):
         c = self.chosen
         leaves = LEAVES[c["Pins to practice"]]
         return {
@@ -165,6 +181,7 @@ class App(Shell):
                 "Spare practice. "),
             "Start this game again": lambda: self.start(*self.restart)}
 
+    @newer
     def start(self, rules, words="", record="", seed=None):
         self.restart = (rules, words, record)
         self.record, self.result, self.later = record, "", []
@@ -173,7 +190,7 @@ class App(Shell):
         self.begin(f"{words}{self.turn_text()} Choose your place with the "
                    "arrows, then press Space.")
 
-    def try_out(self):
+    def try_newer(self):
         self.start(Rules(), seed=1)
         self.game.confirm()
 
@@ -190,6 +207,7 @@ class App(Shell):
                   reach=4)
 
     # ---- keys ------------------------------------------------------------
+    @or_original
     def game_key(self, key):
         g = self.game
         ask = {pygame.K_s: self.score_text, pygame.K_f: self.frames_text,
@@ -221,11 +239,13 @@ class App(Shell):
                 g.press()
         self.show_events()
 
+    @or_original
     def game_key_up(self, key):
         if key == pygame.K_SPACE:
             self.game.release(self.delay)
         self.show_events()
 
+    @or_original
     def let_go(self):
         """A ball that was being held stays in the hand."""
         self.later = []
@@ -233,12 +253,14 @@ class App(Shell):
             self.game.state = READY
 
     # ---- time ------------------------------------------------------------
+    @or_original
     def busy(self):
         g = self.game
         return g is not None and (
             g.state in (POWER, ROLL, FALL, SHOW)
             or (g.state == AIM and g.rules.sweep > 0))
 
+    @or_original
     def advance(self, seconds):
         for item in list(self.later):
             item[0] -= seconds
@@ -249,6 +271,7 @@ class App(Shell):
         self.show_events()
 
     # ---- what happened ---------------------------------------------------
+    @or_original
     def show_events(self):
         for kind, *details in self.game.take_events() if self.game else ():
             getattr(self, "on_" + kind.replace(" ", "_"))(*details)
@@ -429,15 +452,18 @@ class App(Shell):
             texts.append(self.what_to_do())
         return " ".join(texts)
 
+    @or_original
     def go_on_text(self):
         return ("Press Enter for the menu." if self.game.state == OVER
                 else f"{self.turn_text()} {self.what_to_do()}")
 
+    @or_original
     def score_line(self):
         g = self.game
         who = f"Player {g.turn + 1}   " if len(g.players) > 1 else ""
         return who + self.score_text()
 
+    @or_original
     def prompt(self):
         g = self.game
         return {
@@ -449,6 +475,7 @@ class App(Shell):
             ROLL: "A or D: hook" if g.rules.hook else "",
             OVER: "Enter: menu"}.get(g.state, "")
 
+    @or_original
     def what_to_do(self):
         g = self.game
         hook = (" You can press A or D to bend the ball."
@@ -466,6 +493,7 @@ class App(Shell):
         }.get(g.state, "The ball is rolling." + hook)
 
     # ---- the sound lessons -----------------------------------------------
+    @lessons
     def learn_items(self):
         """Every sound: its name, channel, maker, details and side."""
         def pan(x):
@@ -504,6 +532,7 @@ class App(Shell):
             ("The game is over", "arcade", "over", (), 0)]
 
     # ---- picture ---------------------------------------------------------
+    @or_original
     def board_view(self):
         g = self.game
         roll = g.roll and g.state == ROLL and (
@@ -513,6 +542,7 @@ class App(Shell):
                 tuple(p.sheet.score for p in g.players),
                 len(g.player.sheet.frames[-1]))
 
+    @or_original
     def draw_board(self, surface):
         self.panel.draw(surface, self.game)
 
