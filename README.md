@@ -181,6 +181,19 @@ An aim at 6, on either side, ends in the gutter.
 - **Practice:** a full rack for every ball, or spares. Choose one of twelve
   sets of pins, or all the common ones in turn.
 
+## Options of the extended games
+
+The Custom game uses these, and practice uses The aim. The other games have
+settings of their own.
+
+- **Players:** 1, 2, 3 or 4. At first 1.
+- **The aim:** moves slowly; moves; moves fast; you move it with the arrows.
+  At first moves.
+- **Hooks:** on at first
+- **Bumpers instead of gutters:** off at first
+- **Practice:** Full rack; Spares; Practice guide.
+- **Pins to practice**, in Practice: the pins for Spares.
+
 ## Settings
 
 The game remembers your choices and high scores in `%APPDATA%\LED Bowling`.
