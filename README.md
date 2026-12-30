@@ -194,6 +194,64 @@ settings of their own.
 - **Practice:** Full rack; Spares; Practice guide.
 - **Pins to practice**, in Practice: the pins for Spares.
 
+## Game controller
+
+A game controller works as soon as you connect it. You never need one. The
+names are those of an Xbox controller. On a PlayStation controller, A is
+Cross, B is Circle, X is Square and Y is Triangle.
+
+### The original game
+
+| Control | What it does |
+| --- | --- |
+| Directional pad or left stick, left and right | Move the ball before the roll. During the roll they are a foul. |
+| A | Let the ball roll. |
+| B | Where the ball is. |
+| X | The pins that stand, as notes and in words. |
+| Y | Every frame. |
+| Left bumper | To the left. |
+| Right bumper | To the right. |
+| Left trigger | Everything about the game. |
+| Right trigger | Score. |
+
+### The extended games
+
+| Control | What it does |
+| --- | --- |
+| Directional pad or left stick, left and right | Choose your place. In a simple game, move the aim too. |
+| Directional pad or left stick, down | Go back, while the ball is still in your hand. |
+| A | Go on. Stop the aim. Then hold it for the power and let go to throw. |
+| B | Go back, while the ball is still in your hand. |
+| X | The pins that stand: a note for each, then the words. |
+| Y | Every frame of your score sheet. |
+| Left bumper | To the left. |
+| Right bumper | To the right. |
+| Left trigger | Everything: score, pins, your place and what to do. |
+| Right trigger | Score. |
+| Right stick, up and down | Choose one of these, and press the stick to do it: Numbers: balls, strikes, spares and gutter balls. |
+
+### In every game
+
+| Control | What it does |
+| --- | --- |
+| Start | Stop the game and open the game menu, or go on. |
+| Back | What to do now. Press it again for the full help page. |
+| Press the left stick | The last message again. |
+
+### In the menus
+
+| Control | What it does |
+| --- | --- |
+| Directional pad or left stick | Up and down choose a line. Hold it to go on. Left goes back. |
+| A | Choose the line. |
+| B | Go back. |
+| X | The last message again. |
+| Left and right bumper | The first and the last line. |
+| Back | Help. |
+
+The controller vibrates with what happens in the game, if it can. Controller
+vibration, in Settings, turns that on or off for all LED games.
+
 ## Settings
 
 The game remembers your choices and high scores in `%APPDATA%\LED Bowling`.
@@ -271,6 +329,8 @@ line](https://cli.github.com/).
 
 - `engine.py`: the steady clock under the rules
 - `gamemenu.py`: the main menu, with the games and their options
+- `gamepad.py` and `gamepad_keys.py`: game controllers, the same in all LED
+  games
 - `main.py`: this game's keys, words and use of sounds
 - `shell.py`: menus, speech, settings and the window
 - `sounds.py` and `waves.py`: every sound, made from arithmetic
