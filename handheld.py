@@ -10,6 +10,7 @@ BOWLERS, SPEED = "Bowlers", "Ball speed"
 OPTIONS = {SPEED: (tuple("1234567"), "1"), BOWLERS: (("1", "2"), "1")}
 RECORDS = {"original": "The original: {} points"}
 TILTS = {pygame.K_a: -1, pygame.K_d: 1}
+SIDES = "Left and right of the pins"      # a line in Settings
 HELP = [
     "This plays like Mattel's Bowling of 1980. You put the ball in its "
     "place, let it roll, and then tilt the game to make it curve.",
@@ -37,6 +38,21 @@ HELP = [
     f"type has the newer games. {INDICATORS}, in Settings, turns the added "
     "sounds and speech off.",
 ]
+
+
+def pins_words(app, standing, where) -> str:
+    """The pins that stand. where(pin) tells the place of one pin. The
+    player may turn that off and hear only the numbers."""
+    pins = sorted(standing)
+    if len(pins) == 10:
+        return "All ten pins stand."
+    if not pins:
+        return "No pins stand."
+    if len(pins) > 3 or not app.is_on(SIDES):
+        verb = "stands" if len(pins) == 1 else "stand"
+        return (f"{plural(len(pins), 'pin')} {verb}: "
+                f"{', '.join(map(str, pins))}.")
+    return " ".join(f"Pin {pin}, {where(pin)}." for pin in pins)
 
 
 def column_text(column: int) -> str:
@@ -186,15 +202,8 @@ class Handheld(Base):
                 f"{column_text(self.game.start)}. Press Space to roll.")
 
     def app_pins(self) -> str:
-        left = sorted(self.game.standing)
-        if len(left) == 10:
-            return "All ten pins stand."
-        if not left:
-            return "No pins stand."
-        if len(left) > 3:
-            return f"{len(left)} pins stand: {', '.join(map(str, left))}."
-        return " ".join(f"Pin {pin}, {column_text(PINS[pin][0])}."
-                        for pin in left)
+        return pins_words(self.app, self.game.standing,
+                          lambda pin: column_text(PINS[pin][0]))
 
     def score_text(self) -> str:
         g = self.game

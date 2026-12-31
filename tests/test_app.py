@@ -312,3 +312,24 @@ def test_every_set_of_pins_can_be_practiced(app):
         app.chosen["Pins to practice"] = name
         app.actions()["Spares"]()
         assert app.game.standing == frozenset(leave or main.COMMON[0])
+
+
+# ---- left and right of the pins ------------------------------------------
+@pytest.mark.parametrize("kind", ["original", "extended"])
+def test_the_places_of_the_pins_can_be_turned_off(app, kind):
+    app.set_option("Game type", kind)
+    app.page, app.choice = "Main menu", 0
+    app.key(pygame.K_RETURN)
+    app.game.standing = {1, 7, 9}
+
+    def words():
+        app.key(pygame.K_p)
+        run_for(app, 3)
+        return app.spoken[-1]
+    assert "left" in words() and "right" in words()
+    app.set_option("Left and right of the pins", "off")
+    assert words() == "3 pins stand: 1, 7, 9."
+    app.game.standing = {10}
+    assert words() == "1 pin stands: 10."
+    app.game.standing = {4, 5, 7, 8}
+    assert words() == "4 pins stand: 4, 5, 7, 8."

@@ -20,6 +20,8 @@ match.
   controller that nobody used can be taken away without stopping the game, and
   one that vibrates too slowly is left alone.
 - The game also starts when Windows lists no screen.
+- Settings has a new line, Left and right of the pins. Turn it off to hear
+  only the numbers of the pins that stand, in all the bowling games.
 
 ## 1.4.0, 30 December 2026
 

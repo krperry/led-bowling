@@ -289,6 +289,10 @@ The game remembers your choices and high scores in `%APPDATA%\LED Bowling`.
 - Announcements: full, short or off
 - Speakers: stereo or mono. Mono takes the pan away. The notes still tell left
   from right.
+- Left and right of the pins: on or off. When on, you hear where the last
+  three pins are, such as "Pin 10, at 5 right". When off, you hear only their
+  numbers, such as "3 pins stand: 1, 7, 9". It counts for the original and
+  for the extended games.
 - Sound delay: makes up for headphones that play late. Wireless ones often do.
   The game then uses the aim and the power that you heard when you pressed.
 - Volumes: a master volume and one for each kind of sound. Each can be turned
