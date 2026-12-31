@@ -32,7 +32,7 @@ HELP = [
     "balls, and a spare 10 and the next ball. As on the handheld, the points "
     "of a strike or spare come when those balls are rolled. The bonus balls "
     "after the tenth frame are called frames 11 and 12.",
-    "To ask: S for the score, F for every frame, L for the ball, P for the "
+    "To ask: S for the score, F for every frame, W for the ball, P for the "
     "pins, and G for everything.",
     "Options has the 7 speeds of the handheld, and one or two bowlers. Game "
     f"type has the newer games. {INDICATORS}, in Settings, turns the added "
@@ -79,6 +79,7 @@ class Handheld(Base):
     # ---- keys ------------------------------------------------------------
     def questions(self) -> dict:
         return {pygame.K_s: self.score_text, pygame.K_f: self.frames_text,
+                pygame.K_w: self.place_text,
                 pygame.K_l: self.place_text, pygame.K_g: lambda: " ".join((
                     self.score_text(), self.place_text(),
                     self.app_pins()))}

@@ -48,9 +48,9 @@ HELP = [
     "Hooks can be turned on in a custom game. Press A or D up to three times "
     "early in the roll to bend the ball to the left or right.",
     "To ask: P for the pins that stand, with their notes. S for the score, F "
-    "for every frame, G for everything, and K for numbers. Backspace says "
-    "the last message again. Escape stops the game. F1 tells you what to do "
-    "now.",
+    "for every frame, G for everything, and K for numbers. Backspace or "
+    "Grave, the key above Tab, says the last message again. Escape stops the "
+    "game. F1 tells you what to do now.",
 ]
 PIN_MAP = [
     "The pins stand in a triangle that points at you. Pin 1 is in front, in "
@@ -87,7 +87,7 @@ def side_text(aim):
 
 class App(OriginalFirst, Shell):
     NAME = "LED Bowling"
-    VERSION = "1.5.0"                    # keep the same as pyproject.toml
+    VERSION = "1.6.0"                    # keep the same as pyproject.toml
     CHANNELS = {
         "aim": "Aim and power volume", "ball": "Ball volume",
         "pins 0": "Pin volume", "pins 1": "Pin volume",

@@ -52,7 +52,7 @@ and a spare 10 and the next ball. As on the handheld, the points of a strike
 or spare come when those balls are rolled. The bonus balls after the tenth
 frame are called frames 11 and 12.
 
-To ask: S for the score, F for every frame, L for the ball, P for the pins,
+To ask: S for the score, F for every frame, W for the ball, P for the pins,
 and G for everything.
 
 | Key | What it does |
@@ -63,9 +63,9 @@ and G for everything.
 | P | The pins that stand, as notes and in words |
 | S | Score |
 | F | Every frame |
-| L | Where the ball is |
+| W | Where the ball is |
 | G | Everything about the game |
-| Backspace | The last message again |
+| Backspace, or Grave (`) | The last message again |
 | F1 | What to do now. Press it again for the full help page. |
 | Escape | Stop the game and open the game menu |
 
@@ -126,7 +126,7 @@ before it.
 | F | Every frame of your score sheet |
 | G | Everything: score, pins, your place and what to do |
 | K | Numbers: balls, strikes, spares and gutter balls |
-| Backspace | The last message again |
+| Backspace, or Grave (`) | The last message again |
 | F1 | What to do now. Press it again for the full help page. |
 | Escape | Stop the game and open the game menu |
 
